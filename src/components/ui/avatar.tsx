@@ -40,7 +40,8 @@ export function Avatar({
     );
   }
 
-  const idx = name.charCodeAt(0) % COLORS.length;
+  const code = name.charCodeAt(0);
+  const idx = Number.isNaN(code) ? 0 : code % COLORS.length;
   return (
     <div
       className={cn(
